@@ -33,3 +33,21 @@ export const createGrid = (startTile: TileType, endTile: TileType) => {
 export function cn(...inputs: ClassValue[]) {
 	return twMerge(clsx(inputs))
 }
+
+export const checkIfStartOrEnd = (row: number, col: number) => {
+	return (row === 1 && col === 1) || (row === MAX_ROWS - 2 && col === MAX_COLS - 2)
+}
+
+export const createNewGrid = (grid: GridType, row: number, col: number) => {
+	const newGrid = [...grid]
+	const newRow = [...newGrid[row]]
+	
+	const newTile = {
+		...newRow[col],
+		isWall: !newGrid[row][col].isWall,
+	}
+	newRow[col] = newTile
+	newGrid[row] = newRow
+	
+	return newGrid
+}
