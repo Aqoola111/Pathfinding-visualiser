@@ -1,5 +1,7 @@
 import type {GridType, TileType} from "./types.ts";
 import {MAX_COLS, MAX_ROWS} from "./Constants.ts";
+import {clsx, type ClassValue} from "clsx"
+import {twMerge} from "tailwind-merge"
 
 const createRow = (row: number, startTile: TileType, endTile: TileType) => {
 	const currentRow: TileType[] = [];
@@ -25,4 +27,9 @@ export const createGrid = (startTile: TileType, endTile: TileType) => {
 		grid.push(createRow(row, startTile, endTile));
 	}
 	return grid;
+}
+
+
+export function cn(...inputs: ClassValue[]) {
+	return twMerge(clsx(inputs))
 }

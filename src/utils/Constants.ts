@@ -26,3 +26,10 @@ export const END_TILE_CONFIGURATION: TileType = {
 	isPath: false,
 	parent: null
 }
+
+export const TILE_STYLE = "lg:size-[17px] md:size-[15px] xs:size-[8px] size-[7px] border-t border-r border-sky-200";
+export const TRAVERSED_TILE_STYLE = 'bg-cyan-400'
+export const START_TILE_STYLE = 'bg-green-400'
+export const END_TILE_STYLE = 'bg-red-400'
+export const WALL_TILE_STYLE = 'bg-gray-400'
+export const PATH_TILE_STYLE = 'bg-green-500'
